@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'tj.umedjon.checkers'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "tj.umedjon.checkers"
+        minSdk 21
+        targetSdk 34
+        versionCode 2
+        versionName "1.1.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/shashki-umedjon-release.p12")
+            storePassword System.getenv("SHASHKI_KEYSTORE_PASS") ?: ""
+            keyAlias "shashki_umedjon"
+            keyPassword System.getenv("SHASHKI_KEYSTORE_PASS") ?: ""
+            storeType "PKCS12"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // Без сторонних зависимостей: чистый Android SDK
+}
